@@ -11,6 +11,10 @@ build/
 *.egg-info/
 .DS_Store
 
+*.pdf
+figures/
+media/media/
+
 # Generated experiment outputs
 outputs/
 *.ipynb_checkpoints/

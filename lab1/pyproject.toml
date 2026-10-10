@@ -7,3 +7,8 @@ dependencies = [
     "numpy>=2.5.2",
     "pytest>=9.1.1",
 ]
+
+[tool.pytest.ini_options]
+# 测试都在 test/ 目录下；pythonpath 让测试可以直接 import 上级目录的实验模块
+pythonpath = ["."]
+testpaths = ["test"]
