@@ -1,0 +1,21 @@
+[project]
+name = "lab2"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "torch>=2.10",
+    "gymnasium>=1.0",
+    "numpy>=2.0",
+    "matplotlib>=3.9",
+    "pytest>=8.0",
+]
+
+# CartPole 的网络只有 4->64->64->2，CPU 训练快于 GPU，
+# 走 CPU 索引可避免拉取约 3GB 的 CUDA 依赖。
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
