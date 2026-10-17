@@ -8,6 +8,7 @@ dependencies = [
     "numpy>=2.0",
     "matplotlib>=3.9",
     "pytest>=8.0",
+    "pygame-ce>=2.5.8",
 ]
 
 # CartPole 的网络只有 4->64->64->2，CPU 训练快于 GPU，

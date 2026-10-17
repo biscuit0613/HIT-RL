@@ -159,6 +159,14 @@ uv sync
 
 已验证版本：Python 3.14、`torch 2.14.0+cpu`、`gymnasium 1.3.0`。
 
+常用命令：
+
+```bash
+uv run python experiments.py    # 训练全部实验组，结果写入 outputs/runs
+uv run python report_tools.py   # 汇总统计，并生成全部图表与演示 GIF
+uv run python demo.py           # Pygame 实时演示训练好的策略
+```
+
 ## 八、Typst 编译
 
 ```bash
