@@ -55,6 +55,11 @@ def train(cfg: Config, progress: bool = False) -> dict:
     val_seed_base = 900_000 + cfg.seed * 1_000
     val_history = []
 
+    # 训练循环，这里一共涉及三种时间步：
+    #  1. 环境步steps：每个回合最多 cfg.max_steps，每次 env.step()，推进一步物理仿真，t+=0.02s
+    #  2. 回合步episode：摆杆倒下（terminated）或到 500 环境步(truncated)，重置环境，ε 衰减一次 
+    #  3. 模型梯度更新步learn_steps： 每个环境步都做一次 learn()，但 warm-up 期内 learn() 返回 None。
+
     for ep in range(cfg.episodes):
         # 每个回合用"由主种子派生"的独立种子重置，保证不同配置在相同回合
         # 面对相同的初始状态序列，减少配置间比较时的随机波动。

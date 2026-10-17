@@ -212,13 +212,14 @@ class DQNAgent:
 
     def select_action(self, obs: np.ndarray, greedy: bool = False) -> int:
         """ε-greedy 动作选择。
-
+        这个玩意每个环境步都要调用一次，而每回合衰减一次，越小的 ε 越倾向于利用当前 Q 网络并argmax，越大的 ε 越倾向于随机探索。
         greedy=True 时完全按网络输出取 argmax，用于训练后的策略评估；
         训练时以概率 ε 均匀随机探索，否则利用当前 Q 网络。
         """
         if not greedy and self.rng.random() < self.epsilon:
-            return int(self.rng.integers(self.n_actions))
+            return int(self.rng.integers(self.n_actions)) # 随机选，完全不看 Q
         # 网络输入要求 float32；单条观测先转成张量，输出形状为 (1, n_actions)。
+        # 否则，以epsilon概率随机探索，以1-epsilon概率选择当前Q网络输出的最大动作。
         with torch.no_grad():
             x = torch.from_numpy(np.asarray(obs, dtype=np.float32))
             q = self.online(x)
@@ -233,8 +234,8 @@ class DQNAgent:
 
         步骤：
           1. 从回放池取一个 batch（uniform/recent/online 三种模式）；
-          2. 用在线网络计算 Q(s, a)；
-          3. 用目标网络计算 TD 目标 y = r + γ·max_a' Q_target(s', a')，
+          2. 用在线网络online 计算 Q(s, a)；
+          3. 用目标网络target 计算 TD 目标 y = r + γ·max_a' Q_target(s', a')，
              终止状态不 bootstrap；
           4. 最小化 (Q(s,a) - y)²（或 Huber），反传更新在线网络；
           5. 每 target_update_freq 次更新把在线网络参数复制给目标网络。
@@ -283,5 +284,9 @@ class DQNAgent:
         self.learn_steps += 1
         if cfg.use_target_network and self.learn_steps % cfg.target_update_freq == 0:
             self.target.load_state_dict(self.online.state_dict())
+
+    #   - 每一步都同步：目标网络永远等于在线网络，等于没有目标网络；                                
+    #   - 隔得太久：参考答案太旧，学习会变慢；                          
+    #   - 500 次是本实验在稳定性和收敛速度之间的折中。seed 0 整轮训练同步了 185 次。
 
         return float(loss.item())
