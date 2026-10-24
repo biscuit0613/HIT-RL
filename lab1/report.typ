@@ -77,7 +77,7 @@
   inset: (x: 0pt, y: 0.13cm),
   stroke: none,
   align: center + horizon,
-  [实验题目], [], fill-line(10.28cm)[马尔可夫决策过程计算与分析],
+  [实验题目], [], fill-line(10.28cm)[马尔可夫决策过程建模与分析],
   [学院], [], fill-line(10.28cm)[计算学部],
   [专业], [], fill-line(10.28cm)[AI+ 先进技术领军班],
   [学号], [], fill-line(10.28cm)[2024112353],
