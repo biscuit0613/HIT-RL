@@ -1,24 +1,24 @@
 %% Cliff Walking - Q-learning
-% ¾­µä 4¡Á12 Cliff Walking »·¾³
+% ç»å…¸ 4Ã—12 Cliff Walking ç¯å¢ƒ
 % Q-learning: Off-policy TD Control
 %
-% ×´Ì¬:
-%   S = Æğµã
-%   G = ÖÕµã
+% çŠ¶æ€:
+%   S = èµ·ç‚¹
+%   G = ç»ˆç‚¹
 %   C = Cliff
 %
-% »·¾³£º
+% ç¯å¢ƒï¼š
 %
 %   .  .  .  .  .  .  .  .  .  .  .  .
 %   .  .  .  .  .  .  .  .  .  .  .  .
 %   .  .  .  .  .  .  .  .  .  .  .  .
 %   S  C  C  C  C  C  C  C  C  C  C  G
 %
-% ÆÕÍ¨ÒÆ¶¯½±Àø: -1
-% µôÈëĞüÑÂ½±Àø: -100£¬²¢·µ»ØÆğµã
-%% µ½´ïÖÕµã½±Àø£º1000£¬²¢·µ»ØÆğµã£¬»òÍ£Ö¹
+% æ™®é€šç§»åŠ¨å¥–åŠ±: -1
+% æ‰å…¥æ‚¬å´–å¥–åŠ±: -100ï¼Œå¹¶è¿”å›èµ·ç‚¹
+%% åˆ°è¾¾ç»ˆç‚¹å¥–åŠ±ï¼š1000ï¼Œå¹¶è¿”å›èµ·ç‚¹ï¼Œæˆ–åœæ­¢
 %
-% ¶¯×÷:
+% åŠ¨ä½œ:
 %   1 = Up
 %   2 = Down
 %   3 = Left
@@ -28,7 +28,7 @@ clear;
 clc;
 close all;
 
-%% 1. »·¾³²ÎÊı
+%% 1. ç¯å¢ƒå‚æ•°
 
 nRow = 4;
 nCol = 12;
@@ -36,59 +36,59 @@ nCol = 12;
 nState  = nRow * nCol;
 nAction = 4;
 
-% Æğµã
+% èµ·ç‚¹
 startRow = 4;
 startCol = 1;
 startState = sub2state(startRow, startCol, nCol);
 
-% ÖÕµã
+% ç»ˆç‚¹
 goalRow = 4;
 goalCol = 12;
 goalState = sub2state(goalRow, goalCol, nCol);
 
-%% 2. Q-learning ²ÎÊı
+%% 2. Q-learning å‚æ•°
 
-alpha = 0.5;       % Ñ§Ï°ÂÊ
-gamma = 1.0;       % ÕÛ¿ÛÒò×Ó
+alpha = 0.5;       % å­¦ä¹ ç‡
+gamma = 1.0;       % æŠ˜æ‰£å› å­
 
-epsilonStart = 0.10;  % ³õÊ¼Ì½Ë÷ÂÊ
-epsilonMin   = 0.01;  % ×îĞ¡Ì½Ë÷ÂÊ
+epsilonStart = 0.10;  % åˆå§‹æ¢ç´¢ç‡
+epsilonMin   = 0.01;  % æœ€å°æ¢ç´¢ç‡
 
-numEpisodes = 5000;   % ÑµÁ·»ØºÏÊı
-maxSteps    = 1000;   % Ã¿»ØºÏ×î´ó²½Êı
+numEpisodes = 5000;   % è®­ç»ƒå›åˆæ•°
+maxSteps    = 1000;   % æ¯å›åˆæœ€å¤§æ­¥æ•°
 
-%% 3. ³õÊ¼»¯ Q ±í
+%% 3. åˆå§‹åŒ– Q è¡¨
 
 % Q(s,a)
 Q = zeros(nState, nAction);
 
-% ±£´æÃ¿¸ö Episode µÄÀÛ¼Æ½±Àø
+% ä¿å­˜æ¯ä¸ª Episode çš„ç´¯è®¡å¥–åŠ±
 episodeReward = zeros(numEpisodes,1);
 
-% ±£´æÃ¿¸ö Episode µÄ²½Êı
+% ä¿å­˜æ¯ä¸ª Episode çš„æ­¥æ•°
 episodeSteps = zeros(numEpisodes,1);
 
-%% 4. Q-learning ÑµÁ·
+%% 4. Q-learning è®­ç»ƒ
 
 for episode = 1:numEpisodes
 
     %------------------------------------------
     % 4.1 epsilon
     %------------------------------------------
-    % ÕâÀïÊ¹ÓÃ¼òµ¥ÏßĞÔË¥¼õ
+    % è¿™é‡Œä½¿ç”¨ç®€å•çº¿æ€§è¡°å‡
     epsilon = max( ...
         epsilonMin, ...
         epsilonStart - ...
         (epsilonStart-epsilonMin)*(episode-1)/(numEpisodes-1));
 
     %------------------------------------------
-    % 4.2 ³õÊ¼»¯×´Ì¬
+    % 4.2 åˆå§‹åŒ–çŠ¶æ€
     %------------------------------------------
     state = startState;
 
     totalReward = 0;
 
-    %% Ò»´Î Episode
+    %% ä¸€æ¬¡ Episode
 
     for step = 1:maxSteps
         
@@ -96,7 +96,7 @@ for episode = 1:numEpisodes
                             state,...
                             epsilon);
         %--------------------------------------
-        % Ö´ĞĞ¶¯×÷
+        % æ‰§è¡ŒåŠ¨ä½œ
         %--------------------------------------
         [nextState, reward, done] = ...
             cliffStep(state, action, ...
@@ -106,7 +106,7 @@ for episode = 1:numEpisodes
         totalReward = totalReward + reward;
 
         %--------------------------------------
-        % 4.5  ¸üĞÂQÖµ
+        % 4.5  æ›´æ–°Qå€¼
         %--------------------------------------
         switch done
             case 0
@@ -120,11 +120,11 @@ for episode = 1:numEpisodes
             %----------------------------------
             tdError = tdTarget - Q(state, action);
             %----------------------------------
-            % ¸üĞÂ Q Öµ
+            % æ›´æ–° Q å€¼
             %----------------------------------
             Q(state, action) = Q(state, action) + alpha * tdError;
             %----------------------------------
-            %  ×´Ì¬ÍÆ½ø
+            %  çŠ¶æ€æ¨è¿›
             %----------------------------------
             % SARSA: state  = nextState;
             % SARSA:action = nextAction;
@@ -157,27 +157,27 @@ for episode = 1:numEpisodes
     disp(infor);
 end
 
-fprintf('Q-learningÑµÁ·Íê³É¡£\n');
+fprintf('Q-learningè®­ç»ƒå®Œæˆã€‚\n');
 
-%% 5. µÃµ½×îÖÕÌ°ĞÄ²ßÂÔ
+%% 5. å¾—åˆ°æœ€ç»ˆè´ªå¿ƒç­–ç•¥
 
 policy = zeros(nState,1);
 
 for s = 1:nState
 
-    % ÕÒ×î´óQÖµ
+    % æ‰¾æœ€å¤§Qå€¼
     maxQ = max(Q(s,:));
 
-    % Èç¹ûÓĞ¶à¸ö×î´óÖµ£¬Ëæ»úÑ¡ÔñÒ»¸ö
+    % å¦‚æœæœ‰å¤šä¸ªæœ€å¤§å€¼ï¼Œéšæœºé€‰æ‹©ä¸€ä¸ª
     candidates = find(Q(s,:) == maxQ);
 
     policy(s) = candidates(randi(length(candidates)));
 
 end
 
-%% 6. ÏÔÊ¾×îÖÕ²ßÂÔ
+%% 6. æ˜¾ç¤ºæœ€ç»ˆç­–ç•¥
 
-fprintf('\n×îÖÕ²ßÂÔ£º\n\n');
+fprintf('\næœ€ç»ˆç­–ç•¥ï¼š\n\n');
 
 for r = 1:nRow
 
@@ -185,12 +185,12 @@ for r = 1:nRow
 
         s = sub2state(r,c,nCol);
 
-        % Æğµã
+        % èµ·ç‚¹
         if r == startRow && c == startCol
 
             fprintf(' S ');
 
-        % ÖÕµã
+        % ç»ˆç‚¹
         elseif r == goalRow && c == goalCol
 
             fprintf(' G ');
@@ -205,16 +205,16 @@ for r = 1:nRow
             switch policy(s)
 
                 case 1
-                    fprintf(' ¡ü ');
+                    fprintf(' â†‘ ');
 
                 case 2
-                    fprintf(' ¡ı ');
+                    fprintf(' â†“ ');
 
                 case 3
-                    fprintf(' ¡û ');
+                    fprintf(' â† ');
 
                 case 4
-                    fprintf(' ¡ú ');
+                    fprintf(' â†’ ');
 
             end
 
@@ -226,7 +226,7 @@ for r = 1:nRow
 
 end
 
-%% 7. ¸ù¾İ×îÖÕÌ°ĞÄ²ßÂÔÉú³ÉÒ»ÌõÂ·¾¶
+%% 7. æ ¹æ®æœ€ç»ˆè´ªå¿ƒç­–ç•¥ç”Ÿæˆä¸€æ¡è·¯å¾„
 
 state = startState;
 
@@ -234,7 +234,7 @@ path = state;
 
 for k = 1:100
 
-    % ÍêÈ«ÀûÓÃ
+    % å®Œå…¨åˆ©ç”¨
     action = greedyAction(Q,state);
 
     [nextState,~,done] = ...
@@ -252,9 +252,9 @@ for k = 1:100
 
 end
 
-%% 8. ÏÔÊ¾Â·¾¶×ø±ê
+%% 8. æ˜¾ç¤ºè·¯å¾„åæ ‡
 
-fprintf('\n×îÖÕÌ°ĞÄÂ·¾¶£º\n');
+fprintf('\næœ€ç»ˆè´ªå¿ƒè·¯å¾„ï¼š\n');
 
 for k = 1:length(path)
 
@@ -270,7 +270,7 @@ end
 
 fprintf('\n');
 
-%% 9. »æÖÆÑµÁ·ÀÛ¼Æ½±Àø
+%% 9. ç»˜åˆ¶è®­ç»ƒç´¯è®¡å¥–åŠ±
 
 figure;
 
@@ -281,7 +281,7 @@ ylabel('Cumulative Reward');
 title('Q-learning - Cliff Walking');
 grid on;
 
-%% 10. »æÖÆ»¬¶¯Æ½¾ùÀÛ¼Æ½±Àø
+%% 10. ç»˜åˆ¶æ»‘åŠ¨å¹³å‡ç´¯è®¡å¥–åŠ±
 
 windowSize = 30;
 
@@ -296,7 +296,7 @@ ylabel('Average Cumulative Reward');
 title('Q-learning Training Reward');
 grid on;
 
-%% 11. »æÖÆÃ¿»ØºÏ²½Êı
+%% 11. ç»˜åˆ¶æ¯å›åˆæ­¥æ•°
 
 figure;
 
@@ -309,10 +309,10 @@ grid on;
 
 
 %% ============================================================
-%                     ¾Ö²¿º¯Êı
+%                     å±€éƒ¨å‡½æ•°
 % ============================================================
 
-%% ×´Ì¬×ø±ê -> ×´Ì¬±àºÅ
+%% çŠ¶æ€åæ ‡ -> çŠ¶æ€ç¼–å·
 function state = sub2state(row,col,nCol)
 
     state = (row-1)*nCol + col;
@@ -320,7 +320,7 @@ function state = sub2state(row,col,nCol)
 end
 
 
-%% ×´Ì¬±àºÅ -> ×´Ì¬×ø±ê
+%% çŠ¶æ€ç¼–å· -> çŠ¶æ€åæ ‡
 function [row,col] = state2sub(state,nCol)
 
     row = floor((state-1)/nCol) + 1;
@@ -329,7 +329,7 @@ function [row,col] = state2sub(state,nCol)
 end
 
 
-%% epsilon-greedy ¶¯×÷Ñ¡Ôñ
+%% epsilon-greedy åŠ¨ä½œé€‰æ‹©
 function action = epsilonGreedy(Q,state,epsilon)
 
     if rand < epsilon
@@ -345,7 +345,7 @@ function action = epsilonGreedy(Q,state,epsilon)
 
         maxQ = max(q);
 
-        % ·ÀÖ¹¶à¸ö¶¯×÷QÖµÏàÍ¬Ê±×ÜÑ¡µÚÒ»¸ö
+        % é˜²æ­¢å¤šä¸ªåŠ¨ä½œQå€¼ç›¸åŒæ—¶æ€»é€‰ç¬¬ä¸€ä¸ª
         candidates = find(q == maxQ);
 
         action = candidates(randi(length(candidates)));
@@ -355,7 +355,7 @@ function action = epsilonGreedy(Q,state,epsilon)
 end
 
 
-%% ÍêÈ«Ì°ĞÄ¶¯×÷
+%% å®Œå…¨è´ªå¿ƒåŠ¨ä½œ
 function action = greedyAction(Q,state)
 
     q = Q(state,:);
@@ -369,16 +369,16 @@ function action = greedyAction(Q,state)
 end
 
 
-%% Cliff Walking »·¾³×´Ì¬×ªÒÆ
+%% Cliff Walking ç¯å¢ƒçŠ¶æ€è½¬ç§»
 function [nextState,reward,done] = ...
     cliffStep(state,action,...
               nRow,nCol,...
               startState,goalState)
 
-    % µ±Ç°×ø±ê
+    % å½“å‰åæ ‡
     [row,col] = state2sub(state,nCol);
 
-    %% Ö´ĞĞ¶¯×÷
+    %% æ‰§è¡ŒåŠ¨ä½œ
 
     switch action
 
@@ -400,12 +400,12 @@ function [nextState,reward,done] = ...
 
     end
 
-    %% ±ß½çÔ¼Êø
+    %% è¾¹ç•Œçº¦æŸ
 
     rowNew = max(1,min(nRow,rowNew));
     colNew = max(1,min(nCol,colNew));
 
-    %% ÅĞ¶ÏÊÇ·ñ½øÈë Cliff
+    %% åˆ¤æ–­æ˜¯å¦è¿›å…¥ Cliff
 
     isCliff = ...
         (rowNew == nRow) && ...
@@ -414,11 +414,11 @@ function [nextState,reward,done] = ...
 
     if isCliff
 
-        % µôÈëĞüÑÂ
+        % æ‰å…¥æ‚¬å´–
 
         reward = -100;
 
-        % ·µ»ØÆğµã
+        % è¿”å›èµ·ç‚¹
         nextState = startState;
 
         done = -1; %false;
@@ -428,7 +428,7 @@ function [nextState,reward,done] = ...
     end
 
     nextState = sub2state(rowNew,colNew,nCol);
-    %% ÅĞ¶ÏÖÕµã
+    %% åˆ¤æ–­ç»ˆç‚¹
 
     if nextState == goalState
         reward = 100;
@@ -436,7 +436,7 @@ function [nextState,reward,done] = ...
         return;
     end
 
-    %% ÆÕÍ¨ÒÆ¶¯
+    %% æ™®é€šç§»åŠ¨
     reward = -1;
     
     done = 0;

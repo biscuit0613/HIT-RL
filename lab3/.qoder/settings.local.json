@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -la /home/biscuit/Documents/HIT-RL-labs/lab3 /home/biscuit/Documents/HIT-RL-labs/lab2 2>/dev/null)",
+      "Read(//home/biscuit/Documents/HIT-RL-labs/lab2/**)",
+      "Bash(ls /home/biscuit/Documents/HIT-RL-labs/lab3/.qoder /home/biscuit/Documents/HIT-RL-labs/lab2/outputs /home/biscuit/Documents/HIT-RL-labs/lab1 2>/dev/null; head -c 2000 /home/biscuit/Documents/HIT-RL-labs/lab2/report.typ)",
+      "Read(//home/biscuit/Documents/HIT-RL-labs/lab1/**)",
+      "Bash(which typst uv; typst --version; uv --version; head -60 /home/biscuit/Documents/HIT-RL-labs/lab2/README.md)",
+      "Bash(cat /home/biscuit/Documents/HIT-RL-labs/lab2/.gitignore /home/biscuit/Documents/HIT-RL-labs/lab2/.python-version; nproc)",
+      "Bash(cd /home/biscuit/Documents/HIT-RL-labs/lab3 && printf '3.14\\\\n' > .python-version && cp ../lab2/.gitignore . && uv sync 2>&1 | tail -5)",
+      "Bash(cd /home/biscuit/Documents/HIT-RL-labs/lab3 && uv run python train.py --updates 5 --seed 0 --name smoke 2>&1 | tail -8 && uv run python - <<'EOF'\nimport json\nr = json.load\\(open\\('outputs/runs/smoke_seed0.json'\\)\\)\nfor k in \\('returns','lengths','entropies','clip_fracs','ratio_maxs','probe_probs','ep_v_pred','ep_disc_return'\\):\n    v = r[k]\n    print\\(k, \\(v if isinstance\\(v, dict\\) else v[:6]\\)\\)\nEOF)",
+      "Bash(cd /home/biscuit/Documents/HIT-RL-labs && git status --short && echo \"=== log:\" && git log --oneline -6 && echo \"=== lab2 tracked:\" && git ls-files lab2 | sed 's|lab2/||')",
+      "Bash(cd /home/biscuit/Documents/HIT-RL-labs && git add lab3/.gitignore lab3/.python-version lab3/README.md lab3/demo.py lab3/ppo.py lab3/experiments.py lab3/pyproject.toml lab3/report.typ lab3/report_tools.py lab3/train.py lab3/uv.lock \"lab3/强化学习-实验报告（三）策略学习.docx\" && git status --short --untracked-files=no)",
+      "Bash(cd /home/biscuit/Documents/HIT-RL-labs && git commit -m \"$\\(cat <<'EOF'\nfeat: complete PPO CartPole experiments and lab3 report\n\n策略学习实验（三）：PPO-Clip + Actor-Critic + GAE 在 CartPole-v1 上训练，\n38 组实验（基线/3 组消融/3 组扫描 × 多种子）覆盖报告要求的六类曲线与\nPPO 专项（概率比例、截断比例、近似 KL）诊断分析。\nEOF\n\\)\" && git log --oneline -2 && git show --stat --oneline HEAD | tail -14)",
+      "Bash(cd /home/biscuit/Documents/HIT-RL-labs/lab3 && grep -n \"^class \\\\|^def \\\\|^    def \\\\|^        # ---\" ppo.py | head -40 && echo \"=== train.py:\" && grep -n \"^def \\\\|^    # ---\\\\|^PROBES\" train.py | head -20)",
+      "Bash(cd /home/biscuit/Documents/HIT-RL-labs/lab3 && sed -n '195,240p;355,424p' ppo.py)",
+      "Bash(cd /home/biscuit/Documents/HIT-RL-labs/lab3 && grep -n \"ratio = torch.exp\\\\|actor_loss = -torch.min\\\\|clipped = \\(surr1\\\\|self.value_loss_fn\\\\|entropy = d.entropy\\\\|cfg.entropy_coef \\\\* entropy\\\\|clip_grad_norm_\\\\|adv = \\(adv\\\\|adv_std\\\\|for epoch in range\\\\|HuberLoss\\\\|Adam\\(\" ppo.py)",
+      "Bash(cd /home/biscuit/Documents/HIT-RL-labs/lab3 && grep -n \"best_val\\\\|>= best_val\\\\|load_state_dict\\(best_state\\)\\\\|last_value\\\\|begin_episode\\\\|select_action\\\\|agent.update\\\\|env.reset\\\\|seed_base\\\\|900000\\\\|500000\\\\|10000 \\\\* \\\\|for ep in range\\\\|for step in range\" train.py | head -30)",
+      "Bash(cd /home/biscuit/Documents/HIT-RL-labs && ls -la 六-actor_critic-A2C-A3C-PPO.pdf && pdfinfo 六-actor_critic-A2C-A3C-PPO.pdf 2>/dev/null | head -20)",
+      "Bash(ls -d */ && ls lab1 lab2 2>/dev/null | head -40)"
+    ],
+    "additionalDirectories": [
+      "/home/biscuit/Documents/HIT-RL-labs/lab3/__pycache__",
+      "/home/biscuit/Documents/HIT-RL-labs/lab3"
+    ]
+  }
+}

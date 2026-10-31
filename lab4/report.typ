@@ -13,6 +13,7 @@
 #set enum(indent: 1.8em, body-indent: 0.5em, spacing: 0.35em)
 #set list(indent: 1.8em, body-indent: 0.5em, spacing: 0.45em)
 
+#show heading: set par(first-line-indent: 0em)
 #show heading.where(level: 1): it => {
   text(font: ("Noto Sans CJK SC", "Noto Sans"), size: 14pt, weight: "bold")[#it.body]
   v(0.35em)
@@ -93,7 +94,7 @@
 ]
 #v(2.0cm)
 #align(center)[
-  #text[共 17 页]
+  #text[共 16 页]
 ]
 #v(1.2cm)
 // 标签在字段宽度内分散对齐；填写项为带下划线的空位（内容居中压在线上）
@@ -248,11 +249,11 @@ $ v_(t+1) = v_t + Delta t dot(v)_t \, quad x_(t+1) = x_t + v_t Delta t + 1/2 Del
 
 == 2.3 直接模型与增量模型
 
-*直接模型（实验一）*：$f_theta (s_t, u_t)$ 的回归目标就是下一状态的绝对值 $s_(t+1)$，均方损失为
+- *直接模型（实验一）*：$f_theta (s_t, u_t)$ 的回归目标就是下一状态的绝对值 $s_(t+1)$，均方损失为
 
 $ L_f(theta) = 1/N sum_i || f_theta (z_i) - s_i^prime ||_2^2 $
 
-*增量模型（实验二）*：$g_theta (s_t, u_t)$ 的回归目标是状态变化量 $Delta s_i = s_i^prime - s_i$，模板给出的损失 $|| g_theta (s_t, u_t) ||_2^2$ 即对真实增量的均方回归；预测下一状态时做*残差合成* $hat(s)_(t+1) = s_t + g_theta (s_t, u_t)$。
+- *增量模型（实验二）*：$g_theta (s_t, u_t)$ 的回归目标是状态变化量 $Delta s_i = s_i^prime - s_i$，模板给出的损失 $|| g_theta (s_t, u_t) ||_2^2$ 即对真实增量的均方回归；预测下一状态时做*残差合成* $hat(s)_(t+1) = s_t + g_theta (s_t, u_t)$。
 
 两者的参数量、数据、训练流程完全一致，唯一区别是*回归目标的结构*。方法的基本思想由此展开：一步真实变化量很小（$Delta x approx v Delta t$，量级 0.1～0.5 m；$Delta v$ 量级 0.01～0.4 m/s），而状态绝对值可达 $plus.minus 5$ m。直接模型必须先把"输出 $s_t$ 本身"学出来（信息大部分就在输入里），再在其上修正一个微小变化——网络容量与损失都被"复述输入"占据；增量模型把"复述"这一步交给恒等映射（结构先验），网络只需拟合微小的 $Delta s$。让神经网络去解释模型不能解释的部分。
 
@@ -373,16 +374,12 @@ $ hat(s)_(t+1) = f_theta (hat(s_t), u_t) comma hat(s)_0 = s_0 $
 
 #blue-it-par[给出实验结果和评价指标，并对实验结果数据进行分析，其中实验结果 10 分，评价指标 5 分，实验结果数据分析 15 分。]
 
-== 5.1 评价指标
-
-口径见 4.3 节。需要强调两点：其一，所有误差一律换算回*原始物理单位*报告——标准化空间的损失数值不可跨结构比较，物理单位 RMSE 才可以；其二，一步预测与滚动预测是*两个不同问题*的答案：前者衡量"模型当老师时准不准"（数据生成、离线评估），后者衡量"模型当环境用时可用不可用"（规划、想象轨迹），模板把两者分设正是基于模型强化学习的实际使用方式。
-
-== 5.2 超参数设置
+== 5.1 超参数设置
 
 #align(center)[表 1  基线训练超参数（两种结构完全一致）]
 #let param-cell(body) = text(weight: "bold", style: "italic")[#body]
 #table(
-  columns: (1fr, 1fr),
+  columns: (0.8fr, 1fr),
   stroke: 0.5pt,
   inset: (x: 0.3cm, y: 0.22cm),
   align: left + horizon,
@@ -400,7 +397,7 @@ $ hat(s)_(t+1) = f_theta (hat(s_t), u_t) comma hat(s)_0 = s_0 $
 
 #blue-it-par[数据和分析（不限于）]
 
-== 5.3 模型训练过程
+== 5.2 模型训练过程
 
 #blue-it-par[模型训练过程]
 
@@ -409,11 +406,14 @@ $ hat(s)_(t+1) = f_theta (hat(s_t), u_t) comma hat(s)_0 = s_0 $
 
 两种结构的参数量严格一致（表 1，均为 17282），因此学习曲线的差距只能来自回归目标的结构。增量模型在第 10 个 epoch 验证 RMSE 已达 $6.9 times 10^(-4)$ m，直接模型要到第 50 epoch 才降到 $6.2 times 10^(-3)$ m——同一时刻差 9 倍；训练 200 epoch 后分别收敛到 $1.7 times 10^(-4)$ m 与 $3.4 times 10^(-3)$ m，全程保持约 20 倍的差距。形态上也有明显区别：增量曲线单调平滑、5 个种子的 ±1σ 阴影带很窄；直接曲线在中段（epoch 50～100）出现明显的棘齿状振荡。原因是直接的回归目标 $s'$ 里绝大部分信息就是输入 $s$ 本身，网络要同时兼顾"复述输入"与"学习变化"两件性质不同的事，损失梯度在两个目标间竞争；增量的复述部分由结构（恒等映射）免费完成，优化问题只剩"学变化"一件，损失面更光滑、种子间更一致。基线单次训练在 8 进程并行下约 150～180 s（独占单进程约 35 s），两种结构开销完全相同。
 
-== 5.4 评价位置模型与速度模型：一步预测（实验一、二、三）
+
+== 5.3 评价位置模型与速度模型：一步预测（实验一、二、三）
 
 #blue-it-par[评价位置模型]
 
 #blue-it-par[评价速度模型]
+
+#pagebreak()
 
 #align(center)[表 2  实验三：测试集一步预测误差（5 种子均值 ± 标准差）]
 #table(
@@ -444,8 +444,6 @@ $ hat(s)_(t+1) = f_theta (hat(s_t), u_t) comma hat(s)_0 = s_0 $
 == 5.5 分析误差累积（实验四：多步滚动预测）
 
 #blue-it-par[分析误差累积]
-
-#pagebreak()
 
 #align(center)[表 3  实验四：滚动预测逐步 RMSE（5 种子均值 ± 标准差）]
 #table(
